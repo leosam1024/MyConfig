@@ -1,0 +1,46 @@
+# Yuanfudao
+# 猿辅导办公直连规则，包含公司安全软件、VPN 客户端、业务域名及指定直连的外部服务。
+payload:
+  # 公司安全软件与 VPN 客户端
+  - PROCESS-NAME,Qzhddr
+  - PROCESS-NAME,QzhddrUpdate
+  - PROCESS-NAME,QzhddrSrv
+  - PROCESS-NAME,QzhddrAgent
+  - PROCESS-NAME,Scanner
+  - PROCESS-NAME,BDLDaemon
+  - PROCESS-NAME,BDLDaemon.exe
+  - PROCESS-NAME,EndpointSecurityforMac
+  - PROCESS-NAME,bdconnectorservice
+  - PROCESS-NAME,BDUpdDaemon
+  - PROCESS-NAME,bdredline
+  - PROCESS-NAME,BDCoreIssues
+  - PROCESS-NAME,bdch
+  - PROCESS-NAME,CorpLink
+  - PROCESS-NAME,CorplinkNe
+  - PROCESS-NAME,CorpLinkExtension
+  - PROCESS-NAME,corplink-service
+  - PROCESS-NAME,com.bitdefender.cst.net.dci.dci-network-extension
+
+  # 公司业务域名
+  - DOMAIN-SUFFIX,zhenguanyu.com
+  - DOMAIN-SUFFIX,yuanfudao.com
+  - DOMAIN-SUFFIX,yuanfudao.biz
+  - DOMAIN-SUFFIX,miaoduo.com
+  - DOMAIN-SUFFIX,shuzilm.cn
+  - DOMAIN-SUFFIX,fbcontent.cn
+  - DOMAIN-SUFFIX,tutor-max.com
+  - DOMAIN-SUFFIX,moxt.ai
+  - DOMAIN-SUFFIX,moxtcontent.com
+  - DOMAIN-SUFFIX,moxt.ws
+
+  # 特殊直连：Tailscale 与阿里云公共服务
+  - DOMAIN-SUFFIX,tailscale.com
+  - DOMAIN-SUFFIX,tailscale.io
+  - DOMAIN-SUFFIX,aliyuncs.com
+
+  # 回环及私有网段强制 DIRECT，域名请求也可解析后按 IP 匹配
+  - IP-CIDR,127.0.0.0/8
+  - IP-CIDR6,::1/128
+  - IP-CIDR,192.168.0.0/16
+  - IP-CIDR,10.0.0.0/8
+  - IP-CIDR,172.16.0.0/12
